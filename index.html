@@ -11,13 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="pages.css" />
 </head>
 <body>
 
   <!-- ================= Header / Navigation ================= -->
   <header class="site-header" id="siteHeader">
     <div class="wrap nav">
-      <a href="#home" class="logo" aria-label="The Grand Vishala, home">
+      <a href="index.html" class="logo" aria-label="The Grand Vishala, home">
         <span class="logo-the">The</span>
         <span class="logo-name">Grand Vishala</span>
       </a>
@@ -28,11 +29,10 @@
 
       <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="#home" data-spy="home">Home</a></li>
-          <!-- Menu points to the category preview until the Menu module is built -->
-          <li><a href="#categories" data-spy="categories">Menu</a></li>
-          <li><a href="#about" data-spy="about">About Us</a></li>
-          <li><a href="#contact" data-spy="contact">Contact</a></li>
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
         </ul>
         <ul class="nav-links nav-auth">
           <li><a href="login.html" class="nav-btn login">Login</a></li>
@@ -55,7 +55,7 @@
             prepared with quality ingredients and traditional cooking methods.
           </p>
           <div class="hero-actions">
-            <a href="#categories" class="btn btn-gold">Explore Our Menu</a>
+            <a href="menu.html" class="btn btn-gold">Explore Our Menu</a>
             <a href="#welcome" class="btn btn-outline">Discover More</a>
           </div>
         </div>
@@ -120,25 +120,25 @@
         </div>
 
         <div class="cards-4">
-          <article class="cat">
+          <a class="cat" href="menu.html?category=breakfast" aria-label="View Breakfast menu">
             <div class="photo photo-breakfast" role="img" aria-label="Breakfast"></div>
             <h3>Breakfast</h3>
-          </article>
-          <article class="cat">
+          </a>
+          <a class="cat" href="menu.html?category=lunch" aria-label="View Lunch menu">
             <div class="photo photo-lunch" role="img" aria-label="Lunch"></div>
             <h3>Lunch</h3>
-          </article>
-          <article class="cat">
+          </a>
+          <a class="cat" href="menu.html?category=dinner" aria-label="View Dinner menu">
             <div class="photo photo-dinner" role="img" aria-label="Dinner"></div>
             <h3>Dinner</h3>
-          </article>
-          <article class="cat">
+          </a>
+          <a class="cat" href="menu.html?category=beverages" aria-label="View Beverages menu">
             <div class="photo photo-beverages" role="img" aria-label="Beverages"></div>
             <h3>Beverages</h3>
-          </article>
+          </a>
         </div>
 
-        <p class="cat-note">The full menu with dishes and prices is coming soon.</p>
+        <p class="cat-note"><a href="menu.html" class="btn btn-gold">View Full Menu</a></p>
       </div>
     </section>
 
@@ -169,18 +169,49 @@
             <p class="about-sign">The Grand Vishala Restaurant – Great Taste, Great Moments!</p>
           </div>
 
-          <button type="button" class="btn btn-maroon" id="readMoreBtn" aria-expanded="false" aria-controls="aboutMore">Read More</button>
+          <div class="about-buttons">
+            <button type="button" class="btn btn-maroon" id="readMoreBtn" aria-expanded="false" aria-controls="aboutMore">Read More</button>
+            <a href="about.html" class="btn btn-ghost">Full About Page</a>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= Contact Information ================= -->
+    <section class="section section-alt" id="visit">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Visit Us</h2>
+          <div class="gold-rule"></div>
+          <p>Come and enjoy a meal with family and friends.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Address</h3>
+            <p class="is-placeholder">Restaurant address to be added</p>
+          </article>
+          <article class="info-card">
+            <h3>Phone</h3>
+            <p class="is-placeholder">Phone number to be added</p>
+          </article>
+          <article class="info-card">
+            <h3>Opening hours</h3>
+            <p class="is-placeholder">Opening hours to be added</p>
+          </article>
+        </div>
+
+        <p class="info-action"><a href="contact.html" class="btn btn-maroon">Contact Us</a></p>
       </div>
     </section>
 
   </main>
 
   <!-- ================= Footer ================= -->
-  <footer class="site-footer" id="contact">
+  <footer class="site-footer" id="siteFooter">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <a href="#home" class="logo" aria-label="The Grand Vishala, back to top">
+        <a href="index.html" class="logo" aria-label="The Grand Vishala, home">
           <span class="logo-the">The</span>
           <span class="logo-name">Grand Vishala</span>
         </a>
@@ -190,10 +221,10 @@
       <div>
         <h3>Quick Links</h3>
         <ul class="footer-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#categories">Menu</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
           <li><a href="login.html">Login</a></li>
           <li><a href="signup.html">Sign Up</a></li>
         </ul>

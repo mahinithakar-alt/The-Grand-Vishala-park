@@ -1,6 +1,8 @@
 /* =========================================================
-   The Grand Vishala — Module 02: Home Screen
-   home.js  |  Navigation, scroll behaviour and Read More toggle
+   The Grand Vishala — Shared page script
+   home.js  |  Loaded on index, menu, about and contact pages.
+   Mobile navigation, solid header on scroll, footer year, and
+   the About "Read More" toggle (home page only).
    ========================================================= */
 
 (function () {
@@ -20,77 +22,56 @@
     hamburger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   }
 
-  hamburger.addEventListener("click", function () {
-    setMenu(!navMenu.classList.contains("open"));
-  });
-
-  // Close the menu after choosing a link
-  navMenu.addEventListener("click", function (e) {
-    if (e.target.closest("a")) setMenu(false);
-  });
-
-  // Close with the Escape key
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && navMenu.classList.contains("open")) {
-      setMenu(false);
-      hamburger.focus();
-    }
-  });
-
-  // Reset when the window grows back to desktop width
-  window.addEventListener("resize", function () {
-    if (window.innerWidth > 900) setMenu(false);
-  });
-
-  /* ---------------------------------------------------------
-     2. Header turns solid after scrolling
-     --------------------------------------------------------- */
-  function updateHeader() {
-    header.classList.toggle("is-solid", window.scrollY > 40);
-  }
-  window.addEventListener("scroll", updateHeader, { passive: true });
-  updateHeader();
-
-  /* ---------------------------------------------------------
-     3. Highlight the nav link of the section in view
-     --------------------------------------------------------- */
-  var spyLinks = document.querySelectorAll("[data-spy]");
-  var sections = Array.prototype.map.call(spyLinks, function (link) {
-    return document.getElementById(link.dataset.spy);
-  });
-
-  function updateActiveLink() {
-    var offset = window.scrollY + header.offsetHeight + 120;
-    var current = "home";
-
-    sections.forEach(function (section) {
-      if (section && section.offsetTop <= offset) current = section.id;
+  if (header && hamburger && navMenu) {
+    hamburger.addEventListener("click", function () {
+      setMenu(!navMenu.classList.contains("open"));
     });
 
-    // Contact (footer) is active when the page bottom is reached
-    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) current = "contact";
-
-    spyLinks.forEach(function (link) {
-      link.classList.toggle("active", link.dataset.spy === current);
+    // Close the menu after choosing a link
+    navMenu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
     });
+
+    // Close with the Escape key
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navMenu.classList.contains("open")) {
+        setMenu(false);
+        hamburger.focus();
+      }
+    });
+
+    // Reset when the window grows back to desktop width
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900) setMenu(false);
+    });
+
+    /* -------------------------------------------------------
+       2. Header turns solid after scrolling
+       ------------------------------------------------------- */
+    var updateHeader = function () {
+      header.classList.toggle("is-solid", window.scrollY > 40);
+    };
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
   }
-  window.addEventListener("scroll", updateActiveLink, { passive: true });
-  updateActiveLink();
 
   /* ---------------------------------------------------------
-     4. About Us: Read More / Read Less
+     3. About Us preview: Read More / Read Less (home page only)
      --------------------------------------------------------- */
   var readBtn = document.getElementById("readMoreBtn");
   var aboutMore = document.getElementById("aboutMore");
 
-  readBtn.addEventListener("click", function () {
-    var open = aboutMore.classList.toggle("open");
-    readBtn.textContent = open ? "Read Less" : "Read More";
-    readBtn.setAttribute("aria-expanded", String(open));
-  });
+  if (readBtn && aboutMore) {
+    readBtn.addEventListener("click", function () {
+      var open = aboutMore.classList.toggle("open");
+      readBtn.textContent = open ? "Read Less" : "Read More";
+      readBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
 
   /* ---------------------------------------------------------
-     5. Footer year
+     4. Footer year
      --------------------------------------------------------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 })();

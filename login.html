@@ -29,8 +29,9 @@
     <!-- Login form -->
     <section class="form-panel">
       <div class="auth-card">
-        <h2>Welcome back</h2>
-        <p class="subtitle">Log in to continue to The Grand Vishala.</p>
+        <a href="index.html" class="home-link">Back to Home</a>
+        <h2 id="cardTitle">Welcome back</h2>
+        <p class="subtitle" id="cardSubtitle">Log in to continue to The Grand Vishala.</p>
 
         <!-- Form-level message (errors, success, info) -->
         <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
@@ -64,7 +65,21 @@
           <button type="submit" class="btn" id="submitBtn">Log in</button>
         </form>
 
-        <p class="switch-link">New to The Grand Vishala? <a href="signup.html">Create an account</a></p>
+        <!-- Forgot password (UI only until the backend exists) -->
+        <form id="forgotForm" novalidate hidden>
+          <p class="forgot-intro">Enter the email address you signed up with. A reset link will be sent once the backend is connected.</p>
+          <div class="field">
+            <label for="forgotEmail">Email address</label>
+            <div class="input-wrap">
+              <input type="email" id="forgotEmail" name="forgotEmail" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <p class="field-error" id="forgotEmailError"></p>
+          </div>
+          <button type="submit" class="btn">Send reset link</button>
+          <p class="switch-link"><a href="#" id="backToLogin">Back to login</a></p>
+        </form>
+
+        <p class="switch-link" id="switchLink">New to The Grand Vishala? <a href="signup.html">Create an account</a></p>
         <p class="dev-note">Frontend preview only. Account login will work once the backend is connected.</p>
       </div>
     </section>

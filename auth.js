@@ -158,6 +158,12 @@
     }
   };
 
+  // After successful frontend validation, go to the Home page.
+  // (A real app would do this only after the server confirms the login.)
+  function goHome() {
+    window.setTimeout(function () { window.location.href = "index.html"; }, 1200);
+  }
+
   function setLoading(button, loading, idleText, busyText) {
     button.disabled = loading;
     button.textContent = loading ? busyText : idleText;
@@ -175,16 +181,62 @@
     var remember = $("remember");
     var btn = $("submitBtn");
 
+    // Remember Me: only the email address is kept in this browser. The password is never stored.
+    var REMEMBER_KEY = "gv_remembered_email";
+    try {
+      var savedEmail = localStorage.getItem(REMEMBER_KEY);
+      if (savedEmail) { email.value = savedEmail; remember.checked = true; }
+    } catch (err) { /* storage blocked: Remember Me simply does nothing */ }
+
     var rules = [
       { input: email, validate: function () { return Validators.email(email.value); } },
       { input: password, validate: function () { return Validators.loginPassword(password.value); } }
     ];
     bindLiveValidation(rules);
 
-    // Forgot password: not available until the backend exists
+    // Forgot password: swaps the login form for a reset form (UI only until the backend exists)
+    var forgotForm = $("forgotForm");
+    var forgotEmail = $("forgotEmail");
+    var title = $("cardTitle");
+    var subtitle = $("cardSubtitle");
+    var switchLink = $("switchLink");
+    var forgotRules = [
+      { input: forgotEmail, validate: function () { return Validators.email(forgotEmail.value); } }
+    ];
+    bindLiveValidation(forgotRules);
+
+    function showForgot(show) {
+      clearMessage();
+      form.hidden = show;
+      forgotForm.hidden = !show;
+      switchLink.hidden = show;
+      title.textContent = show ? "Reset your password" : "Welcome back";
+      subtitle.textContent = show ? "We will help you get back in." : "Log in to continue to The Grand Vishala.";
+      if (show) {
+        forgotEmail.value = email.value;
+        forgotEmail.focus();
+      } else {
+        email.focus();
+      }
+    }
+
     $("forgotLink").addEventListener("click", function (e) {
       e.preventDefault();
-      showMessage("info", "Password reset will be available once the backend is connected.");
+      showForgot(true);
+    });
+    $("backToLogin").addEventListener("click", function (e) {
+      e.preventDefault();
+      showForgot(false);
+    });
+
+    forgotForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearMessage();
+      if (!validateAll(forgotRules)) {
+        showMessage("error", "Enter a valid email address to continue.");
+        return;
+      }
+      showMessage("info", "No email was sent. Password reset will work once the backend is connected.");
     });
 
     form.addEventListener("submit", function (e) {
@@ -202,9 +254,14 @@
         password: password.value,
         remember: remember.checked
       }).then(function () {
-        setLoading(btn, false, "Log in", "Checking...");
+        try {
+          if (remember.checked) localStorage.setItem(REMEMBER_KEY, email.value.trim());
+          else localStorage.removeItem(REMEMBER_KEY);
+        } catch (err) { /* ignore */ }
         // No real login happens yet, so the message says so honestly.
-        showMessage("success", "Details look good. Login is not connected to a server yet.");
+        setLoading(btn, true, "Log in", "Opening Home...");
+        showMessage("success", "Details look good. Taking you to the Home page. (Real login needs a backend.)");
+        goHome();
       });
     });
   }
@@ -286,14 +343,22 @@
         mobile: mobile.value.replace(/[\s-]/g, ""),
         password: password.value
       }).then(function () {
-        setLoading(btn, false, "Create account", "Creating...");
-        showMessage("success", "Details look good. No account has been saved yet because the backend is not connected. You can go to the login page.");
-        form.reset();
-        strengthBox.hidden = true;
-        form.querySelectorAll(".field").forEach(function (f) { f.classList.remove("is-valid", "has-error"); });
+        setLoading(btn, true, "Create account", "Opening Home...");
+        showMessage("success", "Details look good. Taking you to the Home page. (No account is saved until a backend is connected.)");
+        goHome();
       });
     });
   }
+
+  // Shared with contact.js so the contact form reuses the same validation.
+  window.GVForm = {
+    Validators: Validators,
+    setFieldState: setFieldState,
+    showMessage: showMessage,
+    clearMessage: clearMessage,
+    bindLiveValidation: bindLiveValidation,
+    validateAll: validateAll
+  };
 
   /* ---------------------------------------------------------
      6. Init
